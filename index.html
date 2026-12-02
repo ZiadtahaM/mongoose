@@ -1,0 +1,279 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>mongoose</title>
+<style>
+body{margin:0;background:#0d1117;color:#e6edf3;font-family:-apple-system,Segoe UI,Roboto,Helvetica,Arial,sans-serif;line-height:1.6}
+main{max-width:860px;margin:0 auto;padding:48px 24px}
+h1{font-size:2rem;margin:0 0 8px}
+.desc{color:#9da7b3;font-size:1.1rem;margin:0 0 8px}
+.forknote{background:#1c2129;border:1px solid #30363d;border-radius:8px;padding:10px 14px;color:#9da7b3;font-size:.9rem;margin:16px 0}
+.forknote a{color:#6ea8fe}
+article{background:#161b22;border:1px solid #30363d;border-radius:10px;padding:24px 28px;margin-top:20px}
+article h1,article h2,article h3{margin-top:1.2em}
+article a{color:#6ea8fe}
+article img{max-width:100%}
+article pre{background:#0d1117;padding:12px;border-radius:8px;overflow-x:auto}
+article code{background:#1c2129;padding:2px 6px;border-radius:4px;font-size:.9em}
+article pre code{background:none;padding:0}
+footer{margin-top:28px;font-size:.95rem}
+footer a{color:#6ea8fe;text-decoration:none;border:1px solid #30363d;border-radius:8px;padding:10px 16px;display:inline-block}
+</style></head><body><main>
+<h1>mongoose</h1>
+<p class="desc">MongoDB object modeling designed to work in an asynchronous environment.</p>
+<div class="forknote">This is a fork of <a href="https://github.com/Automattic/mongoose">Automattic/mongoose</a>, kept for reference and contributions. It is not an original project.</div>
+<article><h1>Mongoose</h1>
+<p>Mongoose is a <a href="https://www.mongodb.org/" rel="nofollow">MongoDB</a> object modeling tool designed to work in an asynchronous environment. Mongoose supports <a href="https://nodejs.org/en/" rel="nofollow">Node.js</a> and <a href="https://deno.land/" rel="nofollow">Deno</a> (alpha).</p>
+<p><a href="https://github.com/Automattic/mongoose"><img src="https://github.com/Automattic/mongoose/workflows/Test/badge.svg" alt="Build Status" style="max-width: 100%;"></a><br>
+<a href="http://badge.fury.io/js/mongoose" rel="nofollow"><img src="https://camo.githubusercontent.com/025c9e6fa2cc81d8735784afea2275ea937a485bd45d7310d4a99381d36852bc/68747470733a2f2f62616467652e667572792e696f2f6a732f6d6f6e676f6f73652e737667" alt="NPM version" data-canonical-src="https://badge.fury.io/js/mongoose.svg" style="max-width: 100%;"></a><br>
+<a href="https://deno.land/x/mongoose" rel="nofollow"><img src="https://camo.githubusercontent.com/6b91934e6b7480917b646a28bdf496cccabe6803e76e4a39f9f5b8834669515f/68747470733a2f2f64656e6f2e6c616e642f62616467652f6d6f6e676f6f73652f76657273696f6e" alt="Deno version" data-canonical-src="https://deno.land/badge/mongoose/version" style="max-width: 100%;"></a><br>
+<a href="https://deno.land/x/mongoose" rel="nofollow"><img src="https://camo.githubusercontent.com/20e0a8aec075b051a9d0b340d3355948ea88d47b9028a4c3c0f7dda52553b327/68747470733a2f2f64656e6f2e6c616e642f62616467652f6d6f6e676f6f73652f706f70756c6172697479" alt="Deno popularity" data-canonical-src="https://deno.land/badge/mongoose/popularity" style="max-width: 100%;"></a></p>
+<p><a href="https://www.npmjs.com/package/mongoose" rel="nofollow"><img src="https://camo.githubusercontent.com/4456f8f78480040f10298d5e8138f0c651cdebdfd60d3c99911729e176b58148/68747470733a2f2f6e6f6465692e636f2f6e706d2f6d6f6e676f6f73652e706e67" alt="npm" data-canonical-src="https://nodei.co/npm/mongoose.png" style="max-width: 100%;"></a></p>
+<h2>Documentation</h2>
+<p>The official documentation website is <a href="https://mongoosejs.com/" rel="nofollow">mongoosejs.com</a>.</p>
+<p>Mongoose 9.0.0 was released on November 21, 2025. You can find more details on <a href="https://mongoosejs.com/docs/migrating_to_9.html" rel="nofollow">backwards breaking changes in 9.0.0 on our docs site</a>.</p>
+<h2>Support</h2>
+<ul>
+<li><a href="http://stackoverflow.com/questions/tagged/mongoose" rel="nofollow">Stack Overflow</a></li>
+<li><a href="https://github.com/Automattic/mongoose/issues/">Bug Reports</a></li>
+<li><a href="http://slack.mongoosejs.io/" rel="nofollow">Mongoose Slack Channel</a></li>
+<li><a href="http://groups.google.com/group/mongoose-orm" rel="nofollow">Help Forum</a></li>
+<li><a href="https://www.mongodb.com/docs/manual/support/" rel="nofollow">MongoDB Support</a></li>
+</ul>
+<h2>Plugins</h2>
+<p>Check out the <a href="https://plugins.mongoosejs.io/" rel="nofollow">plugins search site</a> to see hundreds of related modules from the community. Next, learn how to write your own plugin from the <a href="https://mongoosejs.com/docs/plugins.html" rel="nofollow">docs</a> or <a href="http://thecodebarbarian.com/2015/03/06/guide-to-mongoose-plugins" rel="nofollow">this blog post</a>.</p>
+<h2>Contributors</h2>
+<p>Pull requests are always welcome! Please base pull requests against the <code class="notranslate">master</code><br>
+branch and follow the <a href="https://github.com/Automattic/mongoose/blob/master/CONTRIBUTING.md">contributing guide</a>.</p>
+<p>If your pull request makes documentation changes, please do <strong>not</strong><br>
+modify any <code class="notranslate">.html</code> files. The <code class="notranslate">.html</code> files are compiled code, so please make<br>
+your changes in <code class="notranslate">docs/*.pug</code>, <code class="notranslate">lib/*.js</code>, or <code class="notranslate">test/docs/*.js</code>.</p>
+<p>View all 400+ <a href="https://github.com/Automattic/mongoose/graphs/contributors">contributors</a>.</p>
+<h2>Installation</h2>
+<p>First install <a href="https://nodejs.org/" rel="nofollow">Node.js</a> and <a href="https://www.mongodb.org/downloads" rel="nofollow">MongoDB</a>, then install the <code class="notranslate">mongoose</code> package using your preferred package manager:</p>
+<h3>Using npm</h3>
+<div class="highlight highlight-source-shell"><pre class="notranslate">npm install mongoose</pre></div>
+<h3>Using pnpm</h3>
+<div class="highlight highlight-source-shell"><pre class="notranslate">pnpm add mongoose</pre></div>
+<h3>Using Yarn</h3>
+<div class="highlight highlight-source-shell"><pre class="notranslate">yarn add mongoose</pre></div>
+<h3>Using Bun</h3>
+<div class="highlight highlight-source-shell"><pre class="notranslate">bun add mongoose</pre></div>
+<p>Mongoose 6.8.0 also includes alpha support for <a href="https://deno.land/" rel="nofollow">Deno</a>.</p>
+<h2>Importing</h2>
+<div class="highlight highlight-source-js"><pre class="notranslate"><span class="pl-c">// Using Node.js `require()`</span>
+<span class="pl-k">const</span> <span class="pl-s1">mongoose</span> <span class="pl-c1">=</span> <span class="pl-en">require</span><span class="pl-kos">(</span><span class="pl-s">'mongoose'</span><span class="pl-kos">)</span><span class="pl-kos">;</span>
+
+<span class="pl-c">// Using ES6 imports</span>
+<span class="pl-k">import</span> <span class="pl-s1">mongoose</span> <span class="pl-k">from</span> <span class="pl-s">'mongoose'</span><span class="pl-kos">;</span></pre></div>
+<p>Or, using <a href="https://deno.land/std@0.113.0/node/README.md?source=#commonjs-modules-loading" rel="nofollow">Deno's <code class="notranslate">createRequire()</code> for CommonJS support</a> as follows.</p>
+<div class="highlight highlight-source-js"><pre class="notranslate"><span class="pl-k">import</span> <span class="pl-kos">{</span> <span class="pl-s1">createRequire</span> <span class="pl-kos">}</span> <span class="pl-k">from</span> <span class="pl-s">'https://deno.land/std@0.177.0/node/module.ts'</span><span class="pl-kos">;</span>
+<span class="pl-k">const</span> <span class="pl-s1">require</span> <span class="pl-c1">=</span> <span class="pl-en">createRequire</span><span class="pl-kos">(</span><span class="pl-k">import</span><span class="pl-kos">.</span>meta<span class="pl-kos">.</span><span class="pl-c1">url</span><span class="pl-kos">)</span><span class="pl-kos">;</span>
+
+<span class="pl-k">const</span> <span class="pl-s1">mongoose</span> <span class="pl-c1">=</span> <span class="pl-s1">require</span><span class="pl-kos">(</span><span class="pl-s">'mongoose'</span><span class="pl-kos">)</span><span class="pl-kos">;</span>
+
+<span class="pl-s1">mongoose</span><span class="pl-kos">.</span><span class="pl-en">connect</span><span class="pl-kos">(</span><span class="pl-s">'mongodb://127.0.0.1:27017/test'</span><span class="pl-kos">)</span>
+  <span class="pl-kos">.</span><span class="pl-en">then</span><span class="pl-kos">(</span><span class="pl-kos">(</span><span class="pl-kos">)</span> <span class="pl-c1">=&gt;</span> <span class="pl-smi">console</span><span class="pl-kos">.</span><span class="pl-en">log</span><span class="pl-kos">(</span><span class="pl-s">'Connected!'</span><span class="pl-kos">)</span><span class="pl-kos">)</span><span class="pl-kos">;</span></pre></div>
+<p>You can then run the above script using the following.</p>
+<div class="highlight highlight-source-shell"><pre class="notranslate">deno run --allow-net --allow-read --allow-sys --allow-env mongoose-test.js</pre></div>
+<h2>Mongoose Studio</h2>
+<p><a href="https://mongoosestudio.app?utm_source=mongoose&amp;utm_medium=referral&amp;utm_campaign=readme" rel="nofollow">Mongoose Studio</a> is a free, fully open-source, browser-based MongoDB GUI built by the Mongoose team for apps that already use Mongoose. Install <code class="notranslate">@mongoosejs/studio</code> from npm and run it alongside your app as Express middleware, or deploy it on Vercel or Netlify, to browse and edit documents, query with your existing models and schemas with autocomplete, build dashboards, visualize and edit GeoJSON, and use AI-assisted MongoDB workflows without moving data into a hosted third-party workspace or sharing raw MongoDB connection strings.</p>
+<h2>Mongoose for Enterprise</h2>
+<p>Available as part of the Tidelift Subscription</p>
+<p>The maintainers of mongoose and thousands of other packages are working with Tidelift to deliver commercial support and maintenance for the open source dependencies you use to build your applications. Save time, reduce risk, and improve code health, while paying the maintainers of the exact dependencies you use. <a href="https://tidelift.com/subscription/pkg/npm-mongoose?utm_source=npm-mongoose&amp;utm_medium=referral&amp;utm_campaign=enterprise&amp;utm_term=repo" rel="nofollow">Learn more.</a></p>
+<h2>Overview</h2>
+<h3>Connecting to MongoDB</h3>
+<p>First, we need to define a connection. If your app uses only one database, you should use <code class="notranslate">mongoose.connect</code>. If you need to create additional connections, use <code class="notranslate">mongoose.createConnection</code>.</p>
+<p>Both <code class="notranslate">connect</code> and <code class="notranslate">createConnection</code> take a <code class="notranslate">mongodb://</code> URI, or the parameters <code class="notranslate">host, database, port, options</code>.</p>
+<div class="highlight highlight-source-js"><pre class="notranslate"><span class="pl-k">await</span> <span class="pl-s1">mongoose</span><span class="pl-kos">.</span><span class="pl-en">connect</span><span class="pl-kos">(</span><span class="pl-s">'mongodb://127.0.0.1/my_database'</span><span class="pl-kos">)</span><span class="pl-kos">;</span></pre></div>
+<p>Once connected, the <code class="notranslate">open</code> event is fired on the <code class="notranslate">Connection</code> instance. If you're using <code class="notranslate">mongoose.connect</code>, the <code class="notranslate">Connection</code> is <code class="notranslate">mongoose.connection</code>. Otherwise, <code class="notranslate">mongoose.createConnection</code> return value is a <code class="notranslate">Connection</code>.</p>
+<p><strong>Note:</strong> <em>If the local connection fails then try using 127.0.0.1 instead of localhost. Sometimes issues may arise when the local hostname has been changed.</em></p>
+<p><strong>Important!</strong> Mongoose buffers all the commands until it's connected to the database. This means that you don't have to wait until it connects to MongoDB in order to define models, run queries, etc.</p>
+<h3>Defining a Model</h3>
+<p>Models are defined through the <code class="notranslate">Schema</code> interface.</p>
+<div class="highlight highlight-source-js"><pre class="notranslate"><span class="pl-k">const</span> <span class="pl-v">Schema</span> <span class="pl-c1">=</span> <span class="pl-s1">mongoose</span><span class="pl-kos">.</span><span class="pl-c1">Schema</span><span class="pl-kos">;</span>
+<span class="pl-k">const</span> <span class="pl-v">ObjectId</span> <span class="pl-c1">=</span> <span class="pl-v">Schema</span><span class="pl-kos">.</span><span class="pl-c1">ObjectId</span><span class="pl-kos">;</span>
+
+<span class="pl-k">const</span> <span class="pl-v">BlogPost</span> <span class="pl-c1">=</span> <span class="pl-k">new</span> <span class="pl-v">Schema</span><span class="pl-kos">(</span><span class="pl-kos">{</span>
+  <span class="pl-c1">author</span>: <span class="pl-v">ObjectId</span><span class="pl-kos">,</span>
+  <span class="pl-c1">title</span>: <span class="pl-v">String</span><span class="pl-kos">,</span>
+  <span class="pl-c1">body</span>: <span class="pl-v">String</span><span class="pl-kos">,</span>
+  <span class="pl-c1">date</span>: <span class="pl-v">Date</span>
+<span class="pl-kos">}</span><span class="pl-kos">)</span><span class="pl-kos">;</span></pre></div>
+<p>Aside from defining the structure of your documents and the types of data you're storing, a Schema handles the definition of:</p>
+<ul>
+<li><a href="https://mongoosejs.com/docs/validation.html" rel="nofollow">Validators</a> (async and sync)</li>
+<li><a href="https://mongoosejs.com/docs/api/schematype.html#schematype_SchemaType-default" rel="nofollow">Defaults</a></li>
+<li><a href="https://mongoosejs.com/docs/api/schematype.html#schematype_SchemaType-get" rel="nofollow">Getters</a></li>
+<li><a href="https://mongoosejs.com/docs/api/schematype.html#schematype_SchemaType-set" rel="nofollow">Setters</a></li>
+<li><a href="https://mongoosejs.com/docs/guide.html#indexes" rel="nofollow">Indexes</a></li>
+<li><a href="https://mongoosejs.com/docs/middleware.html" rel="nofollow">Middleware</a></li>
+<li><a href="https://mongoosejs.com/docs/guide.html#methods" rel="nofollow">Methods</a> definition</li>
+<li><a href="https://mongoosejs.com/docs/guide.html#statics" rel="nofollow">Statics</a> definition</li>
+<li><a href="https://mongoosejs.com/docs/plugins.html" rel="nofollow">Plugins</a></li>
+<li><a href="https://mongoosejs.com/docs/populate.html" rel="nofollow">pseudo-JOINs</a></li>
+</ul>
+<p>The following example shows some of these features:</p>
+<div class="highlight highlight-source-js"><pre class="notranslate"><span class="pl-k">const</span> <span class="pl-v">Comment</span> <span class="pl-c1">=</span> <span class="pl-k">new</span> <span class="pl-v">Schema</span><span class="pl-kos">(</span><span class="pl-kos">{</span>
+  <span class="pl-c1">name</span>: <span class="pl-kos">{</span> <span class="pl-c1">type</span>: <span class="pl-v">String</span><span class="pl-kos">,</span> <span class="pl-c1">default</span>: <span class="pl-s">'hahaha'</span> <span class="pl-kos">}</span><span class="pl-kos">,</span>
+  <span class="pl-c1">age</span>: <span class="pl-kos">{</span> <span class="pl-c1">type</span>: <span class="pl-v">Number</span><span class="pl-kos">,</span> <span class="pl-c1">min</span>: <span class="pl-c1">18</span><span class="pl-kos">,</span> <span class="pl-c1">index</span>: <span class="pl-c1">true</span> <span class="pl-kos">}</span><span class="pl-kos">,</span>
+  <span class="pl-c1">bio</span>: <span class="pl-kos">{</span> <span class="pl-c1">type</span>: <span class="pl-v">String</span><span class="pl-kos">,</span> <span class="pl-c1">match</span>: <span class="pl-pds"><span class="pl-c1">/</span><span class="pl-kos">[</span><span class="pl-c1">a</span><span class="pl-c1">-</span><span class="pl-c1">z</span><span class="pl-kos">]</span><span class="pl-c1">/</span></span> <span class="pl-kos">}</span><span class="pl-kos">,</span>
+  <span class="pl-c1">date</span>: <span class="pl-kos">{</span> <span class="pl-c1">type</span>: <span class="pl-v">Date</span><span class="pl-kos">,</span> <span class="pl-c1">default</span>: <span class="pl-v">Date</span><span class="pl-kos">.</span><span class="pl-c1">now</span> <span class="pl-kos">}</span><span class="pl-kos">,</span>
+  <span class="pl-c1">buff</span>: <span class="pl-v">Buffer</span>
+<span class="pl-kos">}</span><span class="pl-kos">)</span><span class="pl-kos">;</span>
+
+<span class="pl-c">// a setter</span>
+<span class="pl-v">Comment</span><span class="pl-kos">.</span><span class="pl-en">path</span><span class="pl-kos">(</span><span class="pl-s">'name'</span><span class="pl-kos">)</span><span class="pl-kos">.</span><span class="pl-en">set</span><span class="pl-kos">(</span><span class="pl-k">function</span><span class="pl-kos">(</span><span class="pl-s1">v</span><span class="pl-kos">)</span> <span class="pl-kos">{</span>
+  <span class="pl-k">return</span> <span class="pl-en">capitalize</span><span class="pl-kos">(</span><span class="pl-s1">v</span><span class="pl-kos">)</span><span class="pl-kos">;</span>
+<span class="pl-kos">}</span><span class="pl-kos">)</span><span class="pl-kos">;</span>
+
+<span class="pl-c">// middleware</span>
+<span class="pl-v">Comment</span><span class="pl-kos">.</span><span class="pl-en">pre</span><span class="pl-kos">(</span><span class="pl-s">'save'</span><span class="pl-kos">,</span> <span class="pl-k">function</span><span class="pl-kos">(</span><span class="pl-s1">next</span><span class="pl-kos">)</span> <span class="pl-kos">{</span>
+  <span class="pl-en">notify</span><span class="pl-kos">(</span><span class="pl-smi">this</span><span class="pl-kos">.</span><span class="pl-en">get</span><span class="pl-kos">(</span><span class="pl-s">'email'</span><span class="pl-kos">)</span><span class="pl-kos">)</span><span class="pl-kos">;</span>
+  <span class="pl-s1">next</span><span class="pl-kos">(</span><span class="pl-kos">)</span><span class="pl-kos">;</span>
+<span class="pl-kos">}</span><span class="pl-kos">)</span><span class="pl-kos">;</span></pre></div>
+<h3>Accessing a Model</h3>
+<p>Once we define a model through <code class="notranslate">mongoose.model('ModelName', mySchema)</code>, we can access it through the same function</p>
+<div class="highlight highlight-source-js"><pre class="notranslate"><span class="pl-k">const</span> <span class="pl-v">MyModel</span> <span class="pl-c1">=</span> <span class="pl-s1">mongoose</span><span class="pl-kos">.</span><span class="pl-en">model</span><span class="pl-kos">(</span><span class="pl-s">'ModelName'</span><span class="pl-kos">)</span><span class="pl-kos">;</span></pre></div>
+<p>Or just do it all at once</p>
+<div class="highlight highlight-source-js"><pre class="notranslate"><span class="pl-k">const</span> <span class="pl-v">MyModel</span> <span class="pl-c1">=</span> <span class="pl-s1">mongoose</span><span class="pl-kos">.</span><span class="pl-en">model</span><span class="pl-kos">(</span><span class="pl-s">'ModelName'</span><span class="pl-kos">,</span> <span class="pl-s1">mySchema</span><span class="pl-kos">)</span><span class="pl-kos">;</span></pre></div>
+<p>The first argument is the <em>singular</em> name of the collection your model is for. <strong>Mongoose automatically looks for the <em>plural</em> version of your model name.</strong> For example, if you use</p>
+<div class="highlight highlight-source-js"><pre class="notranslate"><span class="pl-k">const</span> <span class="pl-v">MyModel</span> <span class="pl-c1">=</span> <span class="pl-s1">mongoose</span><span class="pl-kos">.</span><span class="pl-en">model</span><span class="pl-kos">(</span><span class="pl-s">'Ticket'</span><span class="pl-kos">,</span> <span class="pl-s1">mySchema</span><span class="pl-kos">)</span><span class="pl-kos">;</span></pre></div>
+<p>Then <code class="notranslate">MyModel</code> will use the <strong>tickets</strong> collection, not the <strong>ticket</strong> collection. For more details read the <a href="https://mongoosejs.com/docs/api/mongoose.html#mongoose_Mongoose-model" rel="nofollow">model docs</a>.</p>
+<p>Once we have our model, we can then instantiate it, and save it:</p>
+<div class="highlight highlight-source-js"><pre class="notranslate"><span class="pl-k">const</span> <span class="pl-s1">instance</span> <span class="pl-c1">=</span> <span class="pl-k">new</span> <span class="pl-v">MyModel</span><span class="pl-kos">(</span><span class="pl-kos">)</span><span class="pl-kos">;</span>
+<span class="pl-s1">instance</span><span class="pl-kos">.</span><span class="pl-c1">my</span><span class="pl-kos">.</span><span class="pl-c1">key</span> <span class="pl-c1">=</span> <span class="pl-s">'hello'</span><span class="pl-kos">;</span>
+<span class="pl-k">await</span> <span class="pl-s1">instance</span><span class="pl-kos">.</span><span class="pl-en">save</span><span class="pl-kos">(</span><span class="pl-kos">)</span><span class="pl-kos">;</span></pre></div>
+<p>Or we can find documents from the same collection</p>
+<div class="highlight highlight-source-js"><pre class="notranslate"><span class="pl-k">await</span> <span class="pl-v">MyModel</span><span class="pl-kos">.</span><span class="pl-en">find</span><span class="pl-kos">(</span><span class="pl-kos">{</span><span class="pl-kos">}</span><span class="pl-kos">)</span><span class="pl-kos">;</span></pre></div>
+<p>You can also <code class="notranslate">findOne</code>, <code class="notranslate">findById</code>, <code class="notranslate">update</code>, etc.</p>
+<div class="highlight highlight-source-js"><pre class="notranslate"><span class="pl-k">const</span> <span class="pl-s1">instance</span> <span class="pl-c1">=</span> <span class="pl-k">await</span> <span class="pl-v">MyModel</span><span class="pl-kos">.</span><span class="pl-en">findOne</span><span class="pl-kos">(</span><span class="pl-kos">{</span> <span class="pl-c">/* ... */</span> <span class="pl-kos">}</span><span class="pl-kos">)</span><span class="pl-kos">;</span>
+<span class="pl-smi">console</span><span class="pl-kos">.</span><span class="pl-en">log</span><span class="pl-kos">(</span><span class="pl-s1">instance</span><span class="pl-kos">.</span><span class="pl-c1">my</span><span class="pl-kos">.</span><span class="pl-c1">key</span><span class="pl-kos">)</span><span class="pl-kos">;</span> <span class="pl-c">// 'hello'</span></pre></div>
+<p>For more details check out <a href="https://mongoosejs.com/docs/queries.html" rel="nofollow">the docs</a>.</p>
+<p><strong>Important!</strong> If you opened a separate connection using <code class="notranslate">mongoose.createConnection()</code> but attempt to access the model through <code class="notranslate">mongoose.model('ModelName')</code> it will not work as expected since it is not hooked up to an active db connection. In this case access your model through the connection you created:</p>
+<div class="highlight highlight-source-js"><pre class="notranslate"><span class="pl-k">const</span> <span class="pl-s1">conn</span> <span class="pl-c1">=</span> <span class="pl-s1">mongoose</span><span class="pl-kos">.</span><span class="pl-en">createConnection</span><span class="pl-kos">(</span><span class="pl-s">'your connection string'</span><span class="pl-kos">)</span><span class="pl-kos">;</span>
+<span class="pl-k">const</span> <span class="pl-v">MyModel</span> <span class="pl-c1">=</span> <span class="pl-s1">conn</span><span class="pl-kos">.</span><span class="pl-en">model</span><span class="pl-kos">(</span><span class="pl-s">'ModelName'</span><span class="pl-kos">,</span> <span class="pl-s1">schema</span><span class="pl-kos">)</span><span class="pl-kos">;</span>
+<span class="pl-k">const</span> <span class="pl-s1">m</span> <span class="pl-c1">=</span> <span class="pl-k">new</span> <span class="pl-v">MyModel</span><span class="pl-kos">(</span><span class="pl-kos">)</span><span class="pl-kos">;</span>
+<span class="pl-k">await</span> <span class="pl-s1">m</span><span class="pl-kos">.</span><span class="pl-en">save</span><span class="pl-kos">(</span><span class="pl-kos">)</span><span class="pl-kos">;</span> <span class="pl-c">// works</span></pre></div>
+<p>vs</p>
+<div class="highlight highlight-source-js"><pre class="notranslate"><span class="pl-k">const</span> <span class="pl-s1">conn</span> <span class="pl-c1">=</span> <span class="pl-s1">mongoose</span><span class="pl-kos">.</span><span class="pl-en">createConnection</span><span class="pl-kos">(</span><span class="pl-s">'your connection string'</span><span class="pl-kos">)</span><span class="pl-kos">;</span>
+<span class="pl-k">const</span> <span class="pl-v">MyModel</span> <span class="pl-c1">=</span> <span class="pl-s1">mongoose</span><span class="pl-kos">.</span><span class="pl-en">model</span><span class="pl-kos">(</span><span class="pl-s">'ModelName'</span><span class="pl-kos">,</span> <span class="pl-s1">schema</span><span class="pl-kos">)</span><span class="pl-kos">;</span>
+<span class="pl-k">const</span> <span class="pl-s1">m</span> <span class="pl-c1">=</span> <span class="pl-k">new</span> <span class="pl-v">MyModel</span><span class="pl-kos">(</span><span class="pl-kos">)</span><span class="pl-kos">;</span>
+<span class="pl-k">await</span> <span class="pl-s1">m</span><span class="pl-kos">.</span><span class="pl-en">save</span><span class="pl-kos">(</span><span class="pl-kos">)</span><span class="pl-kos">;</span> <span class="pl-c">// does not work b/c the default connection object was never connected</span></pre></div>
+<h3>Embedded Documents</h3>
+<p>In the first example snippet, we defined a key in the Schema that looks like:</p>
+<div class="highlight highlight-text-adblock"><pre class="notranslate">comments: [Comment]</pre></div>
+<p>Where <code class="notranslate">Comment</code> is a <code class="notranslate">Schema</code> we created. This means that creating embedded documents is as simple as:</p>
+<div class="highlight highlight-source-js"><pre class="notranslate"><span class="pl-c">// retrieve my model</span>
+<span class="pl-k">const</span> <span class="pl-v">BlogPost</span> <span class="pl-c1">=</span> <span class="pl-s1">mongoose</span><span class="pl-kos">.</span><span class="pl-en">model</span><span class="pl-kos">(</span><span class="pl-s">'BlogPost'</span><span class="pl-kos">)</span><span class="pl-kos">;</span>
+
+<span class="pl-c">// create a blog post</span>
+<span class="pl-k">const</span> <span class="pl-s1">post</span> <span class="pl-c1">=</span> <span class="pl-k">new</span> <span class="pl-v">BlogPost</span><span class="pl-kos">(</span><span class="pl-kos">)</span><span class="pl-kos">;</span>
+
+<span class="pl-c">// create a comment</span>
+<span class="pl-s1">post</span><span class="pl-kos">.</span><span class="pl-c1">comments</span><span class="pl-kos">.</span><span class="pl-en">push</span><span class="pl-kos">(</span><span class="pl-kos">{</span> <span class="pl-c1">title</span>: <span class="pl-s">'My comment'</span> <span class="pl-kos">}</span><span class="pl-kos">)</span><span class="pl-kos">;</span>
+
+<span class="pl-k">await</span> <span class="pl-s1">post</span><span class="pl-kos">.</span><span class="pl-en">save</span><span class="pl-kos">(</span><span class="pl-kos">)</span><span class="pl-kos">;</span></pre></div>
+<p>The same goes for removing them:</p>
+<div class="highlight highlight-source-js"><pre class="notranslate"><span class="pl-k">const</span> <span class="pl-s1">post</span> <span class="pl-c1">=</span> <span class="pl-k">await</span> <span class="pl-v">BlogPost</span><span class="pl-kos">.</span><span class="pl-en">findById</span><span class="pl-kos">(</span><span class="pl-s1">myId</span><span class="pl-kos">)</span><span class="pl-kos">;</span>
+<span class="pl-s1">post</span><span class="pl-kos">.</span><span class="pl-c1">comments</span><span class="pl-kos">[</span><span class="pl-c1">0</span><span class="pl-kos">]</span><span class="pl-kos">.</span><span class="pl-en">deleteOne</span><span class="pl-kos">(</span><span class="pl-kos">)</span><span class="pl-kos">;</span>
+<span class="pl-k">await</span> <span class="pl-s1">post</span><span class="pl-kos">.</span><span class="pl-en">save</span><span class="pl-kos">(</span><span class="pl-kos">)</span><span class="pl-kos">;</span></pre></div>
+<p>Embedded documents enjoy all the same features as your models. Defaults, validators, middleware.</p>
+<h3>Middleware</h3>
+<p>See the <a href="https://mongoosejs.com/docs/middleware.html" rel="nofollow">docs</a> page.</p>
+<h4>Intercepting and mutating method arguments</h4>
+<p>You can intercept method arguments via middleware.</p>
+<p>For example, this would allow you to broadcast changes about your Documents every time someone <code class="notranslate">set</code>s a path in your Document to a new value:</p>
+<div class="highlight highlight-source-js"><pre class="notranslate"><span class="pl-s1">schema</span><span class="pl-kos">.</span><span class="pl-en">pre</span><span class="pl-kos">(</span><span class="pl-s">'set'</span><span class="pl-kos">,</span> <span class="pl-k">function</span><span class="pl-kos">(</span><span class="pl-s1">next</span><span class="pl-kos">,</span> <span class="pl-s1">path</span><span class="pl-kos">,</span> <span class="pl-s1">val</span><span class="pl-kos">,</span> <span class="pl-s1">typel</span><span class="pl-kos">)</span> <span class="pl-kos">{</span>
+  <span class="pl-c">// `this` is the current Document</span>
+  <span class="pl-smi">this</span><span class="pl-kos">.</span><span class="pl-en">emit</span><span class="pl-kos">(</span><span class="pl-s">'set'</span><span class="pl-kos">,</span> <span class="pl-s1">path</span><span class="pl-kos">,</span> <span class="pl-s1">val</span><span class="pl-kos">)</span><span class="pl-kos">;</span>
+
+  <span class="pl-c">// Pass control to the next pre</span>
+  <span class="pl-s1">next</span><span class="pl-kos">(</span><span class="pl-kos">)</span><span class="pl-kos">;</span>
+<span class="pl-kos">}</span><span class="pl-kos">)</span><span class="pl-kos">;</span></pre></div>
+<p>Moreover, you can mutate the incoming <code class="notranslate">method</code> arguments so that subsequent middleware see different values for those arguments. To do so, just pass the new values to <code class="notranslate">next</code>:</p>
+<div class="highlight highlight-source-js"><pre class="notranslate"><span class="pl-s1">schema</span><span class="pl-kos">.</span><span class="pl-en">pre</span><span class="pl-kos">(</span><span class="pl-s1">method</span><span class="pl-kos">,</span> <span class="pl-k">function</span> <span class="pl-en">firstPre</span><span class="pl-kos">(</span><span class="pl-s1">next</span><span class="pl-kos">,</span> <span class="pl-s1">methodArg1</span><span class="pl-kos">,</span> <span class="pl-s1">methodArg2</span><span class="pl-kos">)</span> <span class="pl-kos">{</span>
+  <span class="pl-c">// Mutate methodArg1</span>
+  <span class="pl-s1">next</span><span class="pl-kos">(</span><span class="pl-s">'altered-'</span> <span class="pl-c1">+</span> <span class="pl-s1">methodArg1</span><span class="pl-kos">.</span><span class="pl-en">toString</span><span class="pl-kos">(</span><span class="pl-kos">)</span><span class="pl-kos">,</span> <span class="pl-s1">methodArg2</span><span class="pl-kos">)</span><span class="pl-kos">;</span>
+<span class="pl-kos">}</span><span class="pl-kos">)</span><span class="pl-kos">;</span>
+
+<span class="pl-c">// pre declaration is chainable</span>
+<span class="pl-s1">schema</span><span class="pl-kos">.</span><span class="pl-en">pre</span><span class="pl-kos">(</span><span class="pl-s1">method</span><span class="pl-kos">,</span> <span class="pl-k">function</span> <span class="pl-en">secondPre</span><span class="pl-kos">(</span><span class="pl-s1">next</span><span class="pl-kos">,</span> <span class="pl-s1">methodArg1</span><span class="pl-kos">,</span> <span class="pl-s1">methodArg2</span><span class="pl-kos">)</span> <span class="pl-kos">{</span>
+  <span class="pl-smi">console</span><span class="pl-kos">.</span><span class="pl-en">log</span><span class="pl-kos">(</span><span class="pl-s1">methodArg1</span><span class="pl-kos">)</span><span class="pl-kos">;</span>
+  <span class="pl-c">// =&gt; 'altered-originalValOfMethodArg1'</span>
+
+  <span class="pl-smi">console</span><span class="pl-kos">.</span><span class="pl-en">log</span><span class="pl-kos">(</span><span class="pl-s1">methodArg2</span><span class="pl-kos">)</span><span class="pl-kos">;</span>
+  <span class="pl-c">// =&gt; 'originalValOfMethodArg2'</span>
+
+  <span class="pl-c">// Passing no arguments to `next` automatically passes along the current argument values</span>
+  <span class="pl-c">// i.e., the following `next()` is equivalent to `next(methodArg1, methodArg2)`</span>
+  <span class="pl-c">// and also equivalent to, with the example method arg</span>
+  <span class="pl-c">// values, `next('altered-originalValOfMethodArg1', 'originalValOfMethodArg2')`</span>
+  <span class="pl-s1">next</span><span class="pl-kos">(</span><span class="pl-kos">)</span><span class="pl-kos">;</span>
+<span class="pl-kos">}</span><span class="pl-kos">)</span><span class="pl-kos">;</span></pre></div>
+<h4>Schema gotcha</h4>
+<p><code class="notranslate">type</code>, when used in a schema has special meaning within Mongoose. If your schema requires using <code class="notranslate">type</code> as a nested property you must use object notation:</p>
+<div class="highlight highlight-source-js"><pre class="notranslate"><span class="pl-k">new</span> <span class="pl-v">Schema</span><span class="pl-kos">(</span><span class="pl-kos">{</span>
+  <span class="pl-c1">broken</span>: <span class="pl-kos">{</span> <span class="pl-c1">type</span>: <span class="pl-v">Boolean</span> <span class="pl-kos">}</span><span class="pl-kos">,</span>
+  <span class="pl-c1">asset</span>: <span class="pl-kos">{</span>
+    <span class="pl-c1">name</span>: <span class="pl-v">String</span><span class="pl-kos">,</span>
+    <span class="pl-c1">type</span>: <span class="pl-v">String</span> <span class="pl-c">// uh oh, it broke. asset will be interpreted as String</span>
+  <span class="pl-kos">}</span>
+<span class="pl-kos">}</span><span class="pl-kos">)</span><span class="pl-kos">;</span>
+
+<span class="pl-k">new</span> <span class="pl-v">Schema</span><span class="pl-kos">(</span><span class="pl-kos">{</span>
+  <span class="pl-c1">works</span>: <span class="pl-kos">{</span> <span class="pl-c1">type</span>: <span class="pl-v">Boolean</span> <span class="pl-kos">}</span><span class="pl-kos">,</span>
+  <span class="pl-c1">asset</span>: <span class="pl-kos">{</span>
+    <span class="pl-c1">name</span>: <span class="pl-v">String</span><span class="pl-kos">,</span>
+    <span class="pl-c1">type</span>: <span class="pl-kos">{</span> <span class="pl-c1">type</span>: <span class="pl-v">String</span> <span class="pl-kos">}</span> <span class="pl-c">// works. asset is an object with a type property</span>
+  <span class="pl-kos">}</span>
+<span class="pl-kos">}</span><span class="pl-kos">)</span><span class="pl-kos">;</span></pre></div>
+<h3>Driver Access</h3>
+<p>Mongoose is built on top of the <a href="https://github.com/mongodb/node-mongodb-native">official MongoDB Node.js driver</a>. Each mongoose model keeps a reference to a <a href="https://mongodb.github.io/node-mongodb-native/7.5/classes/Collection.html" rel="nofollow">native MongoDB driver collection</a>. The collection object can be accessed using <code class="notranslate">YourModel.collection</code>. However, using the collection object directly bypasses all mongoose features, including hooks, validation, etc. The one<br>
+notable exception is that <code class="notranslate">YourModel.collection</code> still buffers<br>
+commands. As such, <code class="notranslate">YourModel.collection.find()</code> will <strong>not</strong><br>
+return a cursor.</p>
+<h2>API Docs</h2>
+<p><a href="https://mongoosejs.com/docs/api/mongoose.html" rel="nofollow">Mongoose API documentation</a>, generated using <a href="https://github.com/tj/dox">dox</a><br>
+and <a href="https://github.com/vkarpov15/acquit">acquit</a>.</p>
+<h2>Related Projects</h2>
+<h3>MongoDB Runners</h3>
+<ul>
+<li><a href="https://www.npmjs.com/package/run-rs" rel="nofollow">run-rs</a></li>
+<li><a href="https://www.npmjs.com/package/mongodb-memory-server" rel="nofollow">mongodb-memory-server</a></li>
+<li><a href="https://www.npmjs.com/package/mongodb-topology-manager" rel="nofollow">mongodb-topology-manager</a></li>
+</ul>
+<h3>Unofficial CLIs</h3>
+<ul>
+<li><a href="https://www.npmjs.com/package/mongoosejs-cli" rel="nofollow">mongoosejs-cli</a></li>
+</ul>
+<h3>Data Seeding</h3>
+<ul>
+<li><a href="https://www.npmjs.com/package/dookie" rel="nofollow">dookie</a></li>
+<li><a href="https://www.npmjs.com/package/seedgoose" rel="nofollow">seedgoose</a></li>
+<li><a href="https://www.npmjs.com/package/mongoose-data-seed" rel="nofollow">mongoose-data-seed</a></li>
+</ul>
+<h3>Express Session Stores</h3>
+<ul>
+<li><a href="https://www.npmjs.com/package/connect-mongodb-session" rel="nofollow">connect-mongodb-session</a></li>
+<li><a href="https://www.npmjs.com/package/connect-mongo" rel="nofollow">connect-mongo</a></li>
+</ul>
+<h2>License</h2>
+<p>Copyright (c) 2010 LearnBoost &lt;<a href="mailto:dev@learnboost.com">dev@learnboost.com</a>&gt;</p>
+<p>Permission is hereby granted, free of charge, to any person obtaining<br>
+a copy of this software and associated documentation files (the<br>
+'Software'), to deal in the Software without restriction, including<br>
+without limitation the rights to use, copy, modify, merge, publish,<br>
+distribute, sublicense, and/or sell copies of the Software, and to<br>
+permit persons to whom the Software is furnished to do so, subject to<br>
+the following conditions:</p>
+<p>The above copyright notice and this permission notice shall be<br>
+included in all copies or substantial portions of the Software.</p>
+<p>THE SOFTWARE IS PROVIDED 'AS IS', WITHOUT WARRANTY OF ANY KIND,<br>
+EXPRESS OR IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF<br>
+MERCHANTABILITY, FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT.<br>
+IN NO EVENT SHALL THE AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY<br>
+CLAIM, DAMAGES OR OTHER LIABILITY, WHETHER IN AN ACTION OF CONTRACT,<br>
+TORT OR OTHERWISE, ARISING FROM, OUT OF OR IN CONNECTION WITH THE<br>
+SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.</p></article>
+<footer><a href="https://github.com/ZiadtahaM/mongoose">View on GitHub</a></footer>
+</main></body></html>
